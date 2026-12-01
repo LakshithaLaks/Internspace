@@ -1,7 +1,7 @@
 (function (global) {
     "use strict";
 
-    var API_BASE = "/api/internships";
+   var API_BASE = "https://internspace-pf2l.onrender.com/api/internships";
     var SELECTED_INTERNSHIP_KEY = "internspace-selected-internship-id";
 
     var ALL_DOMAINS = [
