@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | Apply for Internship</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html" class="active" aria-current="page">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="applyPageRoot">
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="eyebrow">Application Hub</span>
+                <h1>Apply for an Internship</h1>
+                <p>Select an internship below, verify your preferred duration, and continue through student sign-in.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block">
+        <div class="container">
+            <div class="grid-2" style="align-items: start; margin-bottom: 42px;">
+                <div class="card">
+                    <span class="eyebrow" style="margin-bottom: 12px;">Selected Opportunity</span>
+                    <div id="selectedInternshipCard" style="margin-bottom: 18px;"></div>
+
+                    <div class="alert alert-info" id="applyAuthLinks" style="flex-direction: column; gap: 10px;">
+                        <strong>Sign In Required to Save Applications</strong>
+                        <span>You are currently browsing as a guest. Sign in or create an account while keeping this internship selected:</span>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+                            <a href="signin.html" id="applySignInLink" class="btn btn-primary btn-sm">Sign In to Continue →</a>
+                            <a href="signup.html" id="applySignUpLink" class="btn btn-secondary btn-sm">Create New Account</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 style="font-size: 1.25rem; margin-bottom: 6px;">Internship Application Form</h2>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">
+                        Complete your details below. Submitting requires backend authentication and application endpoints.
+                    </p>
+
+                    <form id="internshipApplicationForm" class="form-stack" novalidate>
+                        <div class="form-field">
+                            <label for="applyFullName">Full Name</label>
+                            <input type="text" id="applyFullName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label for="applyEmail">Email Address</label>
+                                <input type="email" id="applyEmail" class="form-control" placeholder="you@example.com" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="applyDuration">Preferred Duration</label>
+                                <select id="applyDuration" class="form-control" required>
+                                    <option value="">Select duration</option>
+                                    <option value="15">15 Days</option>
+                                    <option value="30">30 Days</option>
+                                    <option value="45">45 Days</option>
+                                    <option value="60">60 Days</option>
+                                </select>
+                                <span id="applyDurationHint" class="field-hint"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="applyPortfolio">Portfolio / GitHub URL (Optional)</label>
+                            <input type="url" id="applyPortfolio" class="form-control" placeholder="https://github.com/username">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="applyStatement">Why are you a good fit for this internship?</label>
+                            <textarea id="applyStatement" class="form-control" placeholder="Briefly describe your relevant skills and project experience..." required></textarea>
+                        </div>
+
+                        <div id="applyFormFeedback" class="hidden" aria-live="polite"></div>
+
+                        <button type="submit" class="btn btn-primary">Submit Application →</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">All Available Internships</span>
+                    <h2>Choose an Opportunity to Apply</h2>
+                </div>
+                <div class="form-field" style="min-width: 280px;">
+                    <label for="applySearchInput" class="sr-only">Search internships</label>
+                    <input type="search" id="applySearchInput" class="form-control" placeholder="Filter internships by title or domain...">
+                </div>
+            </div>
+
+            <div class="grid-3" id="applyCatalogGrid" aria-live="polite"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>A modern internship discovery and career readiness platform built for students exploring technical roles across India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

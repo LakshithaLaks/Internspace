@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | Sign In</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm" aria-current="page">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="auth-section">
+    <div class="container auth-wrapper narrow">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="eyebrow">Welcome Back</span>
+                <h1>Sign In to InternSpace</h1>
+                <p>Access your dashboard, manage preferences, and continue your internship application.</p>
+            </div>
+
+            <div id="signinInternshipBanner" class="alert alert-info hidden" style="margin-bottom: 18px;"></div>
+
+            <form id="signinForm" class="form-stack" novalidate>
+                <div class="form-field">
+                    <label for="signinEmail">Registered Email Address</label>
+                    <input type="email" id="signinEmail" class="form-control" placeholder="you@college.edu" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <label for="signinPassword">Password</label>
+                        <button type="button" id="forgotPasswordBtn" style="background: none; border: none; color: var(--accent-primary); font-size: 0.8rem; font-weight: 600; cursor: pointer;">
+                            Forgot Password?
+                        </button>
+                    </div>
+                    <div class="password-wrap">
+                        <input type="password" id="signinPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password-btn" data-toggle-password="signinPassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <div id="signinFeedback" class="hidden" aria-live="polite"></div>
+
+                <button type="submit" id="signinSubmitBtn" class="btn btn-primary">Sign In →</button>
+
+                <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+                    New to InternSpace?
+                    <a href="signup.html" id="signinToSignupLink" style="color: var(--accent-primary); font-weight: 600;">Create Account</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Forgot Password Modal -->
+<div class="modal-backdrop hidden" id="forgotPasswordModal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+    <div class="modal-panel">
+        <div class="modal-header">
+            <h2 id="forgotModalTitle" style="font-size: 1.2rem;">Reset Password</h2>
+            <button type="button" class="modal-close" id="forgotModalClose" aria-label="Close modal">✕</button>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-secondary);">
+            Enter your registered email address to request a password reset link once authentication endpoints are configured.
+        </p>
+        <form id="forgotPasswordForm" class="form-stack" novalidate>
+            <div class="form-field">
+                <label for="forgotEmail">Registered Email</label>
+                <input type="email" id="forgotEmail" class="form-control" placeholder="you@college.edu" required>
+            </div>
+            <div id="forgotFeedback" class="hidden" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary">Request Reset Link</button>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>A modern internship discovery and career readiness platform built for students exploring technical roles across India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

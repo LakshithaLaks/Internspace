@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | Edit Profile &amp; Preferences</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="eyebrow">Profile Settings</span>
+                <h1>Edit Profile &amp; Manage Preferences</h1>
+                <p>Update your academic profile, interested domains, and independent internship duration preferences.</p>
+            </div>
+            <a href="dashboard.html" class="btn btn-outline">← Back to Dashboard</a>
+        </div>
+    </section>
+
+    <section class="section-block">
+        <div class="container auth-wrapper">
+            <div class="auth-card">
+                <form id="profileForm" class="form-stack" novalidate>
+                    <h2 style="font-size: 1.2rem;">Personal &amp; Academic Details</h2>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profilePhone">Phone Number</label>
+                            <input type="tel" id="profilePhone" class="form-control" placeholder="+91 9876543210" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field">
+                            <label for="profileCollege">College Name</label>
+                            <input type="text" id="profileCollege" class="form-control" placeholder="Enter your college" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profileDepartment">Department</label>
+                            <input type="text" id="profileDepartment" class="form-control" placeholder="e.g., Information Technology" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="profileYear">Current Year</label>
+                        <select id="profileYear" class="form-control" required>
+                            <option value="">Select year of study</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                        </select>
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid var(--border-color); margin: 8px 0;">
+
+                    <section id="preferencesSection" class="form-stack">
+                        <h2 style="font-size: 1.2rem;">Internship Preferences</h2>
+
+                        <div class="form-field">
+                            <label>Interested Domains</label>
+                            <div class="domain-checkbox-grid" id="profileDomainsGrid"></div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profileDuration">Preferred Internship Duration</label>
+                            <select id="profileDuration" class="form-control" required>
+                                <option value="">Select preferred duration</option>
+                                <option value="15">15 Days</option>
+                                <option value="30">30 Days</option>
+                                <option value="45">45 Days</option>
+                                <option value="60">60 Days</option>
+                            </select>
+                            <span class="field-hint">
+                                Updating your preferred duration only applies to your student preference and never modifies the original internship durations stored in the database.
+                            </span>
+                        </div>
+                    </section>
+
+                    <div id="profileFeedback" class="hidden" aria-live="polite"></div>
+
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" id="profileCancelBtn" class="btn btn-outline">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>A modern internship discovery and career readiness platform built for students exploring technical roles across India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

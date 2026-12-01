@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | My Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html" class="active" aria-current="page">My Dashboard</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="dashboardRoot">
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="eyebrow">Student Workspace</span>
+                <h1>My Dashboard</h1>
+                <p>Manage your profile overview, application statuses, progress metrics, and internship preferences.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="internships.html" class="btn btn-primary">Explore Internships →</a>
+                <a href="profile.html" class="btn btn-outline">Edit Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block">
+        <div class="container">
+            <div class="alert alert-warning" style="margin-bottom: 24px;">
+                <span>
+                    <strong>Backend Support Notice:</strong> Student authentication, profile retrieval, and application tracking APIs are not implemented in the backend yet. Below is your real workspace state with zero fabricated profile or application records.
+                </span>
+            </div>
+
+            <div class="dashboard-grid" style="margin-bottom: 28px;">
+                <!-- A. PROFILE OVERVIEW -->
+                <section class="card" aria-labelledby="profileOverviewHeading">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+                        <h2 id="profileOverviewHeading" style="font-size: 1.2rem;">Profile Overview</h2>
+                        <span class="status-badge status-review">Guest View</span>
+                    </div>
+
+                    <div class="summary-row"><span>Student Name</span><strong>Not signed in</strong></div>
+                    <div class="summary-row"><span>Email Address</span><strong>Not available</strong></div>
+                    <div class="summary-row"><span>College Name</span><strong>Not provided</strong></div>
+                    <div class="summary-row"><span>Department</span><strong>Not provided</strong></div>
+                    <div class="summary-row"><span>Current Year</span><strong>Not provided</strong></div>
+                    <div class="summary-row"><span>Interested Domains</span><strong>Not configured</strong></div>
+                    <div class="summary-row"><span>Preferred Duration</span><strong>Not configured</strong></div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+                        <a href="signin.html" class="btn btn-primary btn-sm">Sign In</a>
+                        <a href="signup.html" class="btn btn-secondary btn-sm">Sign Up</a>
+                    </div>
+                </section>
+
+                <!-- D. PROGRESS TRACKING & E. QUICK ACTIONS -->
+                <div style="display: flex; flex-direction: column; gap: 22px;">
+                    <section class="card" aria-labelledby="progressHeading">
+                        <h2 id="progressHeading" style="font-size: 1.2rem; margin-bottom: 14px;">Application Progress Tracking</h2>
+
+                        <div class="grid-3" style="margin-bottom: 18px;">
+                            <div class="metric-chip">
+                                <strong>0</strong>
+                                <span>Total Applications</span>
+                            </div>
+                            <div class="metric-chip">
+                                <strong>0</strong>
+                                <span>Under Review</span>
+                            </div>
+                            <div class="metric-chip">
+                                <strong>0</strong>
+                                <span>Accepted / Completed</span>
+                            </div>
+                        </div>
+
+                        <div class="form-stack">
+                            <div class="progress-row">
+                                <div class="progress-label">
+                                    <span>Submitted Applications</span>
+                                    <span>0 / 0 (0%)</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                            </div>
+
+                            <div class="progress-row">
+                                <div class="progress-label">
+                                    <span>Applications Under Review</span>
+                                    <span>0 / 0 (0%)</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                            </div>
+
+                            <div class="progress-row">
+                                <div class="progress-label">
+                                    <span>Accepted Internships</span>
+                                    <span>0 / 0 (0%)</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                            </div>
+
+                            <div class="progress-row">
+                                <div class="progress-label">
+                                    <span>Completed Internships</span>
+                                    <span>0 / 0 (0%)</span>
+                                </div>
+                                <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- E. QUICK ACTIONS -->
+                    <section class="card" aria-labelledby="quickActionsHeading">
+                        <h2 id="quickActionsHeading" style="font-size: 1.15rem; margin-bottom: 14px;">Quick Actions</h2>
+                        <div class="quick-actions-grid">
+                            <a href="internships.html" class="btn btn-outline">Explore More Internships</a>
+                            <a href="#applicationsSection" class="btn btn-outline">View My Applications</a>
+                            <a href="profile.html" class="btn btn-outline">Edit Profile</a>
+                            <a href="profile.html#preferencesSection" class="btn btn-outline">Manage Preferences</a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- C. APPLICATION STATUS LEGEND & B. MY APPLICATIONS -->
+            <section id="applicationsSection" class="card" aria-labelledby="applicationsHeading">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px;">
+                    <div>
+                        <h2 id="applicationsHeading" style="font-size: 1.25rem;">My Applications</h2>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">Track submitted internship applications and status updates.</p>
+                    </div>
+                    <div class="chip-group" aria-label="Application status indicators">
+                        <span class="status-badge status-submitted">● Submitted</span>
+                        <span class="status-badge status-review">● Under Review</span>
+                        <span class="status-badge status-accepted">● Accepted</span>
+                        <span class="status-badge status-rejected">● Rejected</span>
+                        <span class="status-badge status-completed">● Completed</span>
+                    </div>
+                </div>
+
+                <div id="dashboardPendingInternship" style="margin-bottom: 18px;"></div>
+
+                <div class="state-box">
+                    <h3>No saved applications yet</h3>
+                    <p>
+                        Your real application list is currently empty because student authentication and application storage endpoints are not yet implemented in the backend.
+                    </p>
+                    <a href="apply.html" class="btn btn-primary btn-sm">Browse &amp; Select an Internship →</a>
+                </div>
+            </section>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>A modern internship discovery and career readiness platform built for students exploring technical roles across India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

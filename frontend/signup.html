@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | Sign Up</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm" aria-current="page">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="auth-section">
+    <div class="container auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="eyebrow">Student Registration</span>
+                <h1>Create Your InternSpace Account</h1>
+                <p>Set up your academic details, domain interests, and preferred internship duration.</p>
+            </div>
+
+            <div id="signupInternshipBanner" class="alert alert-info hidden" style="margin-bottom: 18px;"></div>
+
+            <form id="signupForm" class="form-stack" novalidate>
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupEmail">Email ID</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="you@college.edu" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="signupPhone">Phone Number</label>
+                        <input type="tel" id="signupPhone" class="form-control" placeholder="+91 9876543210" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupCollege">College Name</label>
+                        <input type="text" id="signupCollege" class="form-control" placeholder="Enter your college or university" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="signupDepartment">Department</label>
+                        <input type="text" id="signupDepartment" class="form-control" placeholder="e.g., Computer Science" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupYear">Current Year of Study</label>
+                        <select id="signupYear" class="form-control" required>
+                            <option value="">Select current year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="signupDomain">Interested Internship Domain</label>
+                        <select id="signupDomain" class="form-control" required>
+                            <option value="">Select interested domain</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Frontend Development">Frontend Development</option>
+                            <option value="Backend Development">Backend Development</option>
+                            <option value="Full Stack Development">Full Stack Development</option>
+                            <option value="Java">Java</option>
+                            <option value="Python">Python</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Artificial Intelligence">Artificial Intelligence</option>
+                            <option value="Generative AI">Generative AI</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="Cloud Computing">Cloud Computing</option>
+                            <option value="DSA">DSA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupDuration">Preferred Internship Duration</label>
+                        <select id="signupDuration" class="form-control" required>
+                            <option value="">Select preferred duration</option>
+                            <option value="15">15 Days</option>
+                            <option value="30">30 Days</option>
+                            <option value="45">45 Days</option>
+                            <option value="60">60 Days</option>
+                        </select>
+                        <span id="signupDurationHint" class="field-hint">Select 15, 30, 45, or 60 days (capped if applying to a shorter internship).</span>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-field">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="signupPassword" class="form-control" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password-btn" data-toggle-password="signupPassword" aria-label="Show password">Show</button>
+                        </div>
+                        <div class="strength-meter" aria-hidden="true">
+                            <div class="strength-bar" id="passwordStrengthBar"></div>
+                        </div>
+                        <span id="passwordStrengthText" class="field-hint">Enter at least 8 characters</span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Re-enter password" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password-btn" data-toggle-password="signupConfirmPassword" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="signupFeedback" class="hidden" aria-live="polite"></div>
+
+                <button type="submit" class="btn btn-primary">Create Account →</button>
+
+                <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
+                    Already have an account?
+                    <a href="signin.html" id="signupToSigninLink" style="color: var(--accent-primary); font-weight: 600;">Sign In</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>A modern internship discovery and career readiness platform built for students exploring technical roles across India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

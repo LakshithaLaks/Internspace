@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | Discover &amp; Manage Tech Internships</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- A. HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="eyebrow">Career Discovery Platform</span>
+                <h1>
+                    Discover real tech internships.<br>
+                    <span class="gradient-text">Launch your career path.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    InternSpace helps students explore verified internship listings, inspect detailed skills and tools for every domain, and manage their career preparation from one unified platform.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="internships.html" class="btn btn-primary">Explore Internships →</a>
+                    <a href="apply.html" class="btn btn-secondary">Apply for Internship</a>
+                </div>
+
+                <div class="hero-metrics">
+                    <div class="metric-chip">
+                        <strong id="liveInternshipCount">—</strong>
+                        <span>Active Listings (Database)</span>
+                    </div>
+                    <div class="metric-chip">
+                        <strong id="liveDomainCount">12</strong>
+                        <span>Technical Domains</span>
+                    </div>
+                    <div class="metric-chip">
+                        <strong>INR</strong>
+                        <span>Transparent Stipends</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="assets/hero-illustration.svg" alt="InternSpace dashboard and internship card preview">
+            </div>
+        </div>
+    </section>
+
+    <!-- B. FEATURED INTERNSHIPS -->
+    <section class="section-block" data-reveal>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">Featured Opportunities</span>
+                    <h2>Latest Internships on InternSpace</h2>
+                    <p>Live opportunities loaded directly from our Supabase PostgreSQL database.</p>
+                </div>
+                <a href="internships.html" class="btn btn-outline">View All Internships →</a>
+            </div>
+
+            <div class="grid-3" id="featuredInternshipsGrid" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- C. POPULAR DOMAINS -->
+    <section class="section-block section-alt" data-reveal>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">Explore by Interest</span>
+                    <h2>Popular Technical Domains</h2>
+                    <p>Select any domain to jump straight to relevant internship listings and curriculum details.</p>
+                </div>
+            </div>
+
+            <div class="grid-4" id="popularDomainsGrid"></div>
+        </div>
+    </section>
+
+    <!-- D. HOW IT WORKS -->
+    <section class="section-block" data-reveal>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">Simple Workflow</span>
+                    <h2>How InternSpace Works</h2>
+                    <p>Go from browsing roles to organizing your internship journey in four clear steps.</p>
+                </div>
+            </div>
+
+            <div class="grid-4">
+                <article class="card card-hover step-card">
+                    <span class="step-num">1</span>
+                    <h3>Explore Internships</h3>
+                    <p>Search and filter listings by domain, duration, monthly stipend in INR, and work mode.</p>
+                </article>
+                <article class="card card-hover step-card">
+                    <span class="step-num">2</span>
+                    <h3>Register or Sign In</h3>
+                    <p>Create your student profile with college details, domain interests, and preferred duration.</p>
+                </article>
+                <article class="card card-hover step-card">
+                    <span class="step-num">3</span>
+                    <h3>Apply for an Internship</h3>
+                    <p>Review required skills, tools, and tasks on the details page before starting your application.</p>
+                </article>
+                <article class="card card-hover step-card">
+                    <span class="step-num">4</span>
+                    <h3>Track Your Progress</h3>
+                    <p>Monitor saved applications, status stages, and profile preferences inside My Dashboard.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- E. WHY CHOOSE INTERNSPACE -->
+    <section class="section-block section-alt" data-reveal>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="eyebrow">Built for Learners</span>
+                    <h2>Why Choose InternSpace</h2>
+                    <p>Everything students need to evaluate and prepare for technical internships without leaving the platform.</p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <article class="card card-hover">
+                    <div class="domain-icon" style="margin-bottom: 14px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Unified Internal Listings</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Every listing lives directly inside InternSpace—no confusing external redirects or scattered job boards.
+                    </p>
+                </article>
+                <article class="card card-hover">
+                    <div class="domain-icon" style="margin-bottom: 14px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Clear Stipends &amp; Durations</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Compare monthly INR stipends, exact durations, and Remote/Hybrid/On-site availability upfront.
+                    </p>
+                </article>
+                <article class="card card-hover">
+                    <div class="domain-icon" style="margin-bottom: 14px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Domain-Specific Learning Guides</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Each internship detail view breaks down programming languages, tools, tasks, projects, and outcomes.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- F. FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>
+                    A modern internship discovery and career readiness platform built for students exploring technical roles across India.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

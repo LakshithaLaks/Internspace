@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSpace | About Us</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <script src="js/theme-init.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">IS</span>
+            <span>Intern<span class="accent">Space</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navCollapse"></button>
+
+        <div class="nav-collapse" id="navCollapse">
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                    <li><a href="about.html" class="active" aria-current="page">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+
+                <div class="nav-actions" id="guestAuthActions">
+                    <a href="signin.html" class="btn btn-outline btn-sm">Sign In</a>
+                    <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+                </div>
+
+                <div class="profile-menu hidden" id="profileMenu">
+                    <button type="button" class="profile-trigger" id="profileTrigger" aria-expanded="false" aria-haspopup="true">
+                        <span>Account ▾</span>
+                    </button>
+                    <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                        <a href="dashboard.html" role="menuitem">My Dashboard</a>
+                        <a href="dashboard.html#applicationsSection" role="menuitem">My Applications</a>
+                        <a href="profile.html" role="menuitem">Edit Profile</a>
+                        <button type="button" id="logoutBtn" role="menuitem">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="eyebrow">About InternSpace</span>
+                <h1>Every expert started as a beginner.</h1>
+                <p>
+                    InternSpace was created to simplify how students discover technical internships, understand required skills, and prepare for hands-on industry work.
+                </p>
+            </div>
+            <a href="internships.html" class="btn btn-primary">Explore Internships →</a>
+        </div>
+    </section>
+
+    <section class="section-block" data-reveal>
+        <div class="container">
+            <div class="grid-2" style="margin-bottom: 32px;">
+                <article class="card card-hover">
+                    <span class="eyebrow" style="margin-bottom: 12px;">What InternSpace Is</span>
+                    <h2 style="font-size: 1.35rem; margin-bottom: 10px;">A Focused Student Internship Hub</h2>
+                    <p style="color: var(--text-secondary);">
+                        InternSpace brings curated internship listings across core software, design, data, AI, and cloud domains into one clean web application—eliminating dead links and fragmented external portals.
+                    </p>
+                </article>
+
+                <article class="card card-hover">
+                    <span class="eyebrow" style="margin-bottom: 12px;">Why It Was Created</span>
+                    <h2 style="font-size: 1.35rem; margin-bottom: 10px;">Clarity Before You Apply</h2>
+                    <p style="color: var(--text-secondary);">
+                        Beginners often struggle to tell what programming languages, tools, and day-to-day tasks an internship involves. InternSpace pairs real database listings with clear learning and outcome breakdowns.
+                    </p>
+                </article>
+            </div>
+
+            <div class="grid-3">
+                <article class="card card-hover">
+                    <div class="domain-icon" style="margin-bottom: 12px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Discover Opportunities Easily</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Filter across 12 technical tracks, stipends in Indian Rupees, durations, and Remote/Hybrid/On-site work modes.
+                    </p>
+                </article>
+
+                <article class="card card-hover">
+                    <div class="domain-icon" style="margin-bottom: 12px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Gain Practical Experience</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Understand expected deliverables, real projects, and eligibility requirements so you can build meaningful skills.
+                    </p>
+                </article>
+
+                <article class="card card-hover">
+                    <div class="domain-icon" style="margin-bottom: 12px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 8px;">Manage Everything in One Place</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Keep track of your selected roles, preferences, and application stages cleanly through a single student dashboard.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color: #FFFFFF;">
+                    <span class="logo-mark" aria-hidden="true">IS</span>
+                    <span>Intern<span style="color: #9D96FF;">Space</span></span>
+                </a>
+                <p>A modern internship discovery and career readiness platform built for students exploring technical roles across India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="internships.html">Explore Internships</a></li>
+                    <li><a href="apply.html">Apply for Internship</a></li>
+                    <li><a href="dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <ul>
+                    <li><a href="signin.html">Sign In</a></li>
+                    <li><a href="signup.html">Sign Up</a></li>
+                    <li><a href="profile.html">Edit Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">support@internspace.in</span></li>
+                    <li><span style="color: #9AA6C0; font-size: 0.85rem;">Bengaluru, India</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 InternSpace. All rights reserved.</span>
+            <span>InternSpace Platform</span>
+        </div>
+    </div>
+</footer>
+
+<script src="js/data-catalog.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

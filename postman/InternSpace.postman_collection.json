@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "InternSpace REST API",
+    "description": "Postman collection for testing the InternSpace Node.js, Express, and SQLite REST API (Task 3).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Internships (Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/internships?page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. GET Internship by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/internships/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships", "1"]
+        }
+      }
+    },
+    {
+      "name": "3. POST Create New Internship",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"TechSpark India\",\n  \"title\": \"Full Stack Developer Intern\",\n  \"domain\": \"Backend\",\n  \"duration\": \"3 Months\",\n  \"stipend\": 12000,\n  \"location\": \"Bengaluru (Hybrid)\",\n  \"description\": \"Work on Node.js, Express, and SQLite REST APIs.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/internships",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships"]
+        }
+      }
+    },
+    {
+      "name": "4. PUT Update Internship",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"TechSpark India\",\n  \"title\": \"Senior Backend Intern\",\n  \"domain\": \"Backend\",\n  \"duration\": \"6 Months\",\n  \"stipend\": 16000,\n  \"location\": \"Remote\",\n  \"description\": \"Build production REST APIs and SQLite schemas.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/internships/13",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships", "13"]
+        }
+      }
+    },
+    {
+      "name": "5. DELETE Internship",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/internships/13",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships", "13"]
+        }
+      }
+    },
+    {
+      "name": "6. Validation Test - Missing Required Fields (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"\",\n  \"title\": \"Backend Intern\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/internships",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships"]
+        }
+      }
+    },
+    {
+      "name": "7. Validation Test - Invalid Stipend (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"Acme Corp\",\n  \"title\": \"Python Intern\",\n  \"domain\": \"Python\",\n  \"duration\": \"3 Months\",\n  \"stipend\": -500\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/internships",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships"]
+        }
+      }
+    },
+    {
+      "name": "8. Validation Test - Invalid ID (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/internships/abc",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships", "abc"]
+        }
+      }
+    },
+    {
+      "name": "9. Error Test - Non-existing ID (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/internships/99999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships", "99999"]
+        }
+      }
+    },
+    {
+      "name": "10. Pagination Test - Invalid Page/Limit (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/internships?page=0&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "internships"],
+          "query": [
+            { "key": "page", "value": "0" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    }
+  ]
+}

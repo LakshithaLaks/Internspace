@@ -1,0 +1,28 @@
+{
+  "name": "internspace",
+  "version": "1.0.0",
+  "description": "InternSpace - Internship Search Platform with Node.js, Express.js, and Supabase PostgreSQL REST API",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "migrate": "node backend/database/migrate.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LakshithaLaks/Internspace.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/LakshithaLaks/Internspace/issues"
+  },
+  "homepage": "https://github.com/LakshithaLaks/Internspace#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
