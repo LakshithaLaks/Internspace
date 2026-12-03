@@ -1,18 +1,34 @@
 (function (global) {
     "use strict";
 
-   var API_BASE = "https://internspace-pf2l.onrender.com/api/internships";
+    var metaApi = document.querySelector('meta[name="api-base-url"]');
+    var host = (global.location && global.location.hostname) || "";
+    var port = (global.location && global.location.port) || "";
+    var isLocal = host === "localhost" || host === "127.0.0.1";
+
+    var API_ORIGIN =
+        (metaApi && metaApi.getAttribute("content")) ||
+        (isLocal && port === "3001"
+            ? "http://localhost:3000"
+            : isLocal
+                ? ""
+                : "https://internspace-pf2l.onrender.com");
+
+    var API_BASE = `${API_ORIGIN}/api/internships`;
     var SELECTED_INTERNSHIP_KEY = "internspace-selected-internship-id";
+    var AUTH_TOKEN_KEY = "internspace-auth-token";
+    var AUTH_USER_KEY = "internspace-auth-user";
 
     var ALL_DOMAINS = [
         "UI/UX Design",
         "Frontend Development",
         "Backend Development",
         "Full Stack Development",
-        "Java",
-        "Python",
+        "Java Development",
+        "Python Development",
         "Data Science",
         "Artificial Intelligence",
+        "Machine Learning",
         "Generative AI",
         "Cybersecurity",
         "Cloud Computing",
@@ -35,13 +51,15 @@
         "backend development": "Backend Development",
         "full stack": "Full Stack Development",
         "full stack development": "Full Stack Development",
-        "java": "Java",
-        "java development": "Java",
-        "python": "Python",
-        "python development": "Python",
+        "java": "Java Development",
+        "java development": "Java Development",
+        "python": "Python Development",
+        "python development": "Python Development",
         "data science": "Data Science",
         "artificial intelligence": "Artificial Intelligence",
         "ai": "Artificial Intelligence",
+        "machine learning": "Machine Learning",
+        "ml": "Machine Learning",
         "generative ai": "Generative AI",
         "cybersecurity": "Cybersecurity",
         "cloud computing": "Cloud Computing",
@@ -60,15 +78,6 @@
                 "Translate user problems into clear information architecture.",
                 "Design accessible, high-contrast UI components for desktop and mobile.",
                 "Build clickable prototypes ready for developer handoff."
-            ],
-            tasks: [
-                "Conduct heuristic audits and map user journeys.",
-                "Create responsive low-fidelity wireframes and high-fidelity mockups.",
-                "Maintain reusable typography, color, and spacing component libraries."
-            ],
-            projects: [
-                "End-to-end responsive web product redesign in Figma.",
-                "Reusable multi-theme design system and interactive prototype."
             ],
             eligibility: [
                 "Interest in product design, typography, and user experience.",
@@ -91,15 +100,6 @@
                 "Consume REST APIs cleanly with loading, empty, and error states.",
                 "Write modular, maintainable client-side JavaScript."
             ],
-            tasks: [
-                "Create responsive web pages and reusable UI components.",
-                "Develop interactive search, filtering, and form validation flows.",
-                "Implement accessible navigation bars and light/dark theme systems."
-            ],
-            projects: [
-                "Interactive multi-page web platform connected to REST endpoints.",
-                "Responsive component library with keyboard accessibility."
-            ],
             eligibility: [
                 "Foundational knowledge of HTML, CSS, and JavaScript.",
                 "Familiarity with Git version control and browser debugging."
@@ -121,15 +121,6 @@
                 "Prevent SQL injection with parameterized queries.",
                 "Design consistent JSON responses and HTTP status codes."
             ],
-            tasks: [
-                "Build CRUD REST API endpoints with pagination and filtering.",
-                "Implement request validation and centralized error middleware.",
-                "Write automated API integration tests and Postman collections."
-            ],
-            projects: [
-                "Production-ready Express + PostgreSQL REST API service.",
-                "Automated endpoint test suite verifying persistence and error paths."
-            ],
             eligibility: [
                 "Basic understanding of JavaScript and HTTP methods.",
                 "Interest in server-side logic and relational databases."
@@ -150,70 +141,28 @@
                 "Bridge client-side UI components with persistent server APIs.",
                 "Manage application state, validation, and data consistency across tiers."
             ],
-            tasks: [
-                "Develop responsive multi-page UI views and interactive forms.",
-                "Build and integrate RESTful backend endpoints with PostgreSQL."
-            ],
-            projects: [
-                "Full-stack web application with persistent CRUD workflows."
-            ],
-            eligibility: [
-                "Working familiarity with HTML/CSS/JavaScript and basic backend concepts."
-            ],
-            expectedOutcomes: [
-                "End-to-end software development workflow mastery.",
-                "Completed full-stack portfolio project."
-            ]
+            eligibility: ["Working familiarity with HTML/CSS/JavaScript and basic backend concepts."],
+            expectedOutcomes: ["End-to-end software development workflow mastery.", "Completed full-stack portfolio project."]
         },
-        "Java": {
+        "Java Development": {
             icon: "coffee",
             summary: "Build robust object-oriented applications and enterprise backend services in Java.",
             skills: ["Object-Oriented Programming", "Collections Framework", "JDBC & SQL", "Exception Handling"],
             languages: ["Java (JDK 17+)", "SQL"],
             tools: ["IntelliJ IDEA / VS Code", "Maven / Gradle", "Spring Boot", "Postman", "Git"],
-            learningOutcomes: [
-                "Apply clean OOP principles and layered Java architecture.",
-                "Connect Java applications to relational databases safely."
-            ],
-            tasks: [
-                "Develop REST controllers, service classes, and data repositories.",
-                "Write unit tests and debug SQL queries with JDBC/Spring Boot."
-            ],
-            projects: [
-                "Spring Boot RESTful service backed by a relational database."
-            ],
-            eligibility: [
-                "Core Java syntax and OOP fundamentals."
-            ],
-            expectedOutcomes: [
-                "Enterprise Java development practices.",
-                "Confidence building and testing backend Java services."
-            ]
+            learningOutcomes: ["Apply clean OOP principles and layered Java architecture.", "Connect Java apps safely to SQL."],
+            eligibility: ["Core Java syntax and OOP fundamentals."],
+            expectedOutcomes: ["Enterprise Java development practices.", "Confidence building backend Java services."]
         },
-        "Python": {
+        "Python Development": {
             icon: "terminal",
             summary: "Write clean Python backend modules, automation scripts, and web APIs.",
             skills: ["Python OOP", "REST API Development", "Scripting & Automation", "Data Handling"],
             languages: ["Python 3", "SQL"],
             tools: ["VS Code / PyCharm", "Django / Flask / FastAPI", "pip & venv", "Git"],
-            learningOutcomes: [
-                "Structure modular Python packages and virtual environments.",
-                "Build clean REST endpoints and automated data utilities."
-            ],
-            tasks: [
-                "Develop backend views, serializers, and validation helpers.",
-                "Write automation scripts and debug Python modules."
-            ],
-            projects: [
-                "Python web API service with clean data validation."
-            ],
-            eligibility: [
-                "Comfort with Python syntax, functions, and basic data structures."
-            ],
-            expectedOutcomes: [
-                "Practical Python engineering workflow.",
-                "Experience building maintainable Python backend applications."
-            ]
+            learningOutcomes: ["Structure modular Python packages.", "Build clean REST endpoints and data utilities."],
+            eligibility: ["Comfort with Python syntax, functions, and basic data structures."],
+            expectedOutcomes: ["Practical Python engineering workflow.", "Maintainable Python backend applications."]
         },
         "Data Science": {
             icon: "chart",
@@ -221,24 +170,9 @@
             skills: ["Exploratory Data Analysis", "Data Cleaning", "Statistical Reasoning", "Data Visualization"],
             languages: ["Python", "SQL"],
             tools: ["Jupyter Notebook", "Pandas", "NumPy", "Matplotlib / Seaborn", "Scikit-learn"],
-            learningOutcomes: [
-                "Clean and transform raw datasets into reliable analytical tables.",
-                "Communicate trends clearly with reproducible notebooks and charts."
-            ],
-            tasks: [
-                "Perform exploratory analysis and handle missing or noisy data.",
-                "Create visualizations and evaluate baseline ML models."
-            ],
-            projects: [
-                "End-to-end exploratory data analysis and insight dashboard notebook."
-            ],
-            eligibility: [
-                "Basic Python programming and foundational statistics/math."
-            ],
-            expectedOutcomes: [
-                "Real-world analytical storytelling experience.",
-                "Portfolio-ready data science notebook project."
-            ]
+            learningOutcomes: ["Clean and transform raw datasets.", "Communicate trends with reproducible notebooks."],
+            eligibility: ["Basic Python programming and foundational statistics/math."],
+            expectedOutcomes: ["Real-world analytical storytelling experience.", "Portfolio-ready data science notebook."]
         },
         "Artificial Intelligence": {
             icon: "cpu",
@@ -246,24 +180,19 @@
             skills: ["Machine Learning Concepts", "Model Evaluation", "Feature Engineering", "Algorithmic Thinking"],
             languages: ["Python"],
             tools: ["Jupyter Notebook", "NumPy", "Scikit-learn", "PyTorch / TensorFlow", "Git"],
-            learningOutcomes: [
-                "Understand supervised and unsupervised learning workflows.",
-                "Evaluate model accuracy, bias, and generalization metrics."
-            ],
-            tasks: [
-                "Preprocess datasets and train baseline classification/regression models.",
-                "Document model experiments and benchmark performance."
-            ],
-            projects: [
-                "Applied machine learning classifier or recommendation prototype."
-            ],
-            eligibility: [
-                "Python basics and interest in mathematics and machine learning."
-            ],
-            expectedOutcomes: [
-                "Strong grasp of ML experimentation lifecycle.",
-                "Practical applied AI project deliverable."
-            ]
+            learningOutcomes: ["Understand supervised and unsupervised learning workflows.", "Evaluate model metrics cleanly."],
+            eligibility: ["Python basics and interest in mathematics and machine learning."],
+            expectedOutcomes: ["Strong grasp of ML experimentation lifecycle.", "Practical applied AI prototype."]
+        },
+        "Machine Learning": {
+            icon: "cpu",
+            summary: "Train, tune, and deploy predictive machine learning models on real datasets.",
+            skills: ["Feature Pipelines", "Cross-Validation", "Hyperparameter Tuning", "Model Serving"],
+            languages: ["Python", "SQL"],
+            tools: ["Scikit-learn", "Jupyter Notebook", "FastAPI", "Git"],
+            learningOutcomes: ["Build leakage-free ML pipelines.", "Serve tuned models via REST endpoints."],
+            eligibility: ["Python fundamentals and linear algebra / statistics basics."],
+            expectedOutcomes: ["End-to-end ML modeling and serving experience."]
         },
         "Generative AI": {
             icon: "sparkles",
@@ -271,24 +200,9 @@
             skills: ["Prompt Engineering", "RAG Pipelines", "Vector Embeddings", "Evaluation & Guardrails"],
             languages: ["Python", "JavaScript"],
             tools: ["LLM APIs", "LangChain / LlamaIndex", "Vector Databases", "Postman", "Git"],
-            learningOutcomes: [
-                "Design reliable, grounded LLM prompts with structured outputs.",
-                "Implement document chunking, retrieval, and context grounding."
-            ],
-            tasks: [
-                "Build and evaluate prompt templates and RAG retrieval workflows.",
-                "Test edge cases, latency, and response accuracy."
-            ],
-            projects: [
-                "Domain-grounded Q&A assistant using Retrieval-Augmented Generation."
-            ],
-            eligibility: [
-                "Familiarity with Python or JavaScript and working with REST APIs."
-            ],
-            expectedOutcomes: [
-                "Hands-on experience building practical GenAI applications.",
-                "Understanding of grounding, evaluation, and safety practices."
-            ]
+            learningOutcomes: ["Design grounded LLM prompts.", "Implement document chunking and RAG retrieval."],
+            eligibility: ["Familiarity with Python or JavaScript and working with REST APIs."],
+            expectedOutcomes: ["Hands-on experience building practical GenAI applications."]
         },
         "Cybersecurity": {
             icon: "shield",
@@ -296,24 +210,9 @@
             skills: ["Network Security", "Linux Hardening", "OWASP Top 10", "Vulnerability Scanning"],
             languages: ["Bash", "Python Basics", "SQL Security Concepts"],
             tools: ["Linux CLI", "Wireshark", "Nmap", "OWASP ZAP", "Browser DevTools"],
-            learningOutcomes: [
-                "Identify common web vulnerabilities like XSS and SQL injection.",
-                "Analyze network traffic and recommend remediation controls."
-            ],
-            tasks: [
-                "Conduct controlled security audits and log analysis.",
-                "Document findings with clear severity ratings and fixes."
-            ],
-            projects: [
-                "Security assessment checklist and vulnerability remediation report."
-            ],
-            eligibility: [
-                "Interest in computer networks, Linux basics, and web security."
-            ],
-            expectedOutcomes: [
-                "Practical defensive security mindset.",
-                "Hands-on familiarity with security auditing workflows."
-            ]
+            learningOutcomes: ["Identify common web vulnerabilities.", "Recommend remediation controls."],
+            eligibility: ["Interest in computer networks, Linux basics, and web security."],
+            expectedOutcomes: ["Practical defensive security mindset and auditing experience."]
         },
         "Cloud Computing": {
             icon: "cloud",
@@ -321,24 +220,9 @@
             skills: ["Cloud Fundamentals", "Containerization", "CI/CD Pipelines", "Linux Administration"],
             languages: ["Bash / Shell Scripting", "YAML"],
             tools: ["Docker", "AWS / Azure Fundamentals", "GitHub Actions", "Linux CLI"],
-            learningOutcomes: [
-                "Package web applications cleanly inside Docker containers.",
-                "Understand cloud networking, environment configs, and deployment pipelines."
-            ],
-            tasks: [
-                "Write Dockerfiles and verify local multi-service containers.",
-                "Document deployment steps and environment security practices."
-            ],
-            projects: [
-                "Containerized web application with automated CI workflow."
-            ],
-            eligibility: [
-                "Basic familiarity with command-line tools and Git."
-            ],
-            expectedOutcomes: [
-                "Practical DevOps and cloud deployment literacy.",
-                "Completed containerization project."
-            ]
+            learningOutcomes: ["Package apps inside Docker containers.", "Manage cloud deployment pipelines."],
+            eligibility: ["Basic familiarity with command-line tools and Git."],
+            expectedOutcomes: ["Practical DevOps and cloud deployment literacy."]
         },
         "DSA": {
             icon: "code",
@@ -346,31 +230,14 @@
             skills: ["Time & Space Complexity", "Arrays & Strings", "Trees & Graphs", "Dynamic Programming"],
             languages: ["Java", "C++", "Python"],
             tools: ["VS Code", "Git", "GitHub", "Debugging & Profiling Tools"],
-            learningOutcomes: [
-                "Analyze Big-O complexity and optimize brute-force solutions.",
-                "Apply recursion, sliding window, two pointers, and graph traversal."
-            ],
-            tasks: [
-                "Solve and document algorithmic problems with test cases.",
-                "Review code readability, edge-case coverage, and optimization."
-            ],
-            projects: [
-                "Curated algorithm solutions repository with complexity analysis."
-            ],
-            eligibility: [
-                "Proficiency in at least one programming language (Java, Python, or C++)."
-            ],
-            expectedOutcomes: [
-                "Strong technical interview and algorithmic problem-solving foundation.",
-                "Clean, well-tested code patterns."
-            ]
+            learningOutcomes: ["Analyze Big-O complexity.", "Apply core algorithmic patterns."],
+            eligibility: ["Proficiency in at least one programming language (Java, Python, or C++)."],
+            expectedOutcomes: ["Strong technical interview and problem-solving foundation."]
         }
     };
 
     function normalizeDomain(rawDomain) {
-        if (!rawDomain || typeof rawDomain !== "string") {
-            return "Other";
-        }
+        if (!rawDomain || typeof rawDomain !== "string") return "Other";
         var key = rawDomain.trim().toLowerCase();
         return DOMAIN_ALIASES[key] || rawDomain.trim();
     }
@@ -382,30 +249,18 @@
                 icon: "briefcase",
                 summary: "Gain practical, mentor-guided experience working on real technical deliverables.",
                 skills: ["Problem Solving", "Version Control", "Technical Documentation"],
-                languages: ["Based on domain stack (not specified in listing)"],
+                languages: ["Based on domain stack"],
                 tools: ["VS Code", "Git", "GitHub"],
-                learningOutcomes: [
-                    "Apply foundational concepts to real-world project milestones.",
-                    "Improve engineering collaboration and code quality."
-                ],
-                tasks: [
-                    "Collaborate on scoped technical tasks and deliverables.",
-                    "Test, debug, and document completed work."
-                ],
-                projects: ["Scoped capstone deliverable aligned with the internship domain."],
-                eligibility: ["Basic foundational knowledge in the internship domain."],
+                learningOutcomes: ["Apply foundational concepts to real-world deliverables."],
+                eligibility: ["Foundational interest in the internship domain."],
                 expectedOutcomes: ["Hands-on practical experience and completed project work."]
             }
         );
     }
 
     function parseDurationDays(durationStr) {
-        if (typeof durationStr === "number" && Number.isFinite(durationStr)) {
-            return durationStr;
-        }
-        if (!durationStr || typeof durationStr !== "string") {
-            return null;
-        }
+        if (typeof durationStr === "number" && Number.isFinite(durationStr)) return durationStr;
+        if (!durationStr || typeof durationStr !== "string") return null;
         var text = durationStr.trim().toLowerCase();
         var match = text.match(/(\d+(?:\.\d+)?)\s*(day|days|week|weeks|month|months|year|years)/);
         if (!match) {
@@ -414,46 +269,17 @@
         }
         var value = Number(match[1]);
         var unit = match[2];
-        if (unit.startsWith("day")) {
-            return Math.round(value);
-        }
-        if (unit.startsWith("week")) {
-            return Math.round(value * 7);
-        }
-        if (unit.startsWith("month")) {
-            return Math.round(value * 30);
-        }
-        if (unit.startsWith("year")) {
-            return Math.round(value * 365);
-        }
+        if (unit.startsWith("day")) return Math.round(value);
+        if (unit.startsWith("week")) return Math.round(value * 7);
+        if (unit.startsWith("month")) return Math.round(value * 30);
+        if (unit.startsWith("year")) return Math.round(value * 365);
         return null;
     }
 
-    function extractWorkMode(location) {
-        if (!location || typeof location !== "string") {
-            return "Not specified";
-        }
-        var lower = location.toLowerCase();
-        if (lower.includes("hybrid")) {
-            return "Hybrid";
-        }
-        if (lower.includes("on-site") || lower.includes("onsite")) {
-            return "On-site";
-        }
-        if (lower.includes("remote")) {
-            return "Remote";
-        }
-        return "On-site";
-    }
-
     function formatStipend(amount) {
-        if (amount === null || amount === undefined || Number.isNaN(Number(amount))) {
-            return "Not specified";
-        }
+        if (amount === null || amount === undefined || Number.isNaN(Number(amount))) return "Not specified";
         var num = Number(amount);
-        if (num === 0) {
-            return "Unpaid (₹0)";
-        }
+        if (num === 0) return "Unpaid (₹0)";
         return new Intl.NumberFormat("en-IN", {
             style: "currency",
             currency: "INR",
@@ -462,13 +288,9 @@
     }
 
     function formatDate(isoString) {
-        if (!isoString) {
-            return "Not provided";
-        }
+        if (!isoString) return "Not provided";
         var parsed = new Date(isoString);
-        if (Number.isNaN(parsed.getTime())) {
-            return "Not provided";
-        }
+        if (Number.isNaN(parsed.getTime())) return "Not provided";
         return parsed.toLocaleDateString("en-IN", {
             year: "numeric",
             month: "short",
@@ -476,35 +298,149 @@
         });
     }
 
-    async function fetchAllInternships(page, limit) {
-        var p = page || 1;
-        var l = limit || 100;
-        var response = await fetch(`${API_BASE}?page=${encodeURIComponent(p)}&limit=${encodeURIComponent(l)}`);
-        var payload = await response.json();
-        if (!response.ok || !payload.success) {
-            throw new Error(payload.message || "Unable to fetch internships.");
+    function getToken() {
+        try {
+            return localStorage.getItem(AUTH_TOKEN_KEY) || null;
+        } catch {
+            return null;
         }
-        return payload.data;
+    }
+
+    function getStoredUser() {
+        try {
+            var raw = localStorage.getItem(AUTH_USER_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function setSession(token, user) {
+        try {
+            if (token) localStorage.setItem(AUTH_TOKEN_KEY, token);
+            if (user) localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+        } catch {
+            // Ignore storage restrictions
+        }
+    }
+
+    function clearSession() {
+        try {
+            localStorage.removeItem(AUTH_TOKEN_KEY);
+            localStorage.removeItem(AUTH_USER_KEY);
+            sessionStorage.removeItem(SELECTED_INTERNSHIP_KEY);
+        } catch {
+            // Ignore storage restrictions
+        }
+    }
+
+    async function apiRequest(endpointPath, options) {
+        var opts = options || {};
+        var headers = Object.assign({}, opts.headers || {});
+        var token = getToken();
+
+        if (token && !headers.Authorization) {
+            headers.Authorization = `Bearer ${token}`;
+        }
+        if (opts.body && !(opts.body instanceof FormData) && !headers["Content-Type"]) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        var response = await fetch(`${API_ORIGIN}${endpointPath}`, {
+            method: opts.method || "GET",
+            headers,
+            body:
+                opts.body && typeof opts.body !== "string" && !(opts.body instanceof FormData)
+                    ? JSON.stringify(opts.body)
+                    : opts.body
+        });
+
+        var payload = null;
+        try {
+            payload = await response.json();
+        } catch {
+            payload = { success: false, message: `Server returned status ${response.status}` };
+        }
+
+        if (response.status === 401 && !opts.skipAuthClear) {
+            clearSession();
+        }
+
+        if (!response.ok || !payload.success) {
+            var err = new Error(payload.message || `Request failed (${response.status})`);
+            err.status = response.status;
+            throw err;
+        }
+
+        return payload;
+    }
+
+    async function downloadProtectedPdf(endpointPath, fallbackFilename) {
+        var token = getToken();
+        if (!token) {
+            throw new Error("Please sign in to download this document.");
+        }
+
+        var response = await fetch(`${API_ORIGIN}${endpointPath}`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            var msg = `Download failed (${response.status})`;
+            try {
+                var errJson = await response.json();
+                if (errJson && errJson.message) msg = errJson.message;
+            } catch {
+                // Ignore parse error
+            }
+            throw new Error(msg);
+        }
+
+        var blob = await response.blob();
+        var disposition = response.headers.get("Content-Disposition") || "";
+        var match = disposition.match(/filename="?([^"]+)"?/i);
+        var filename = match ? match[1] : fallbackFilename;
+
+        var blobUrl = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () {
+            URL.revokeObjectURL(blobUrl);
+        }, 5000);
+    }
+
+    async function fetchAllInternships(page, limit, filters) {
+        var params = new URLSearchParams();
+        params.set("page", String(page || 1));
+        params.set("limit", String(limit || 100));
+        if (filters) {
+            Object.entries(filters).forEach(function ([k, v]) {
+                if (v !== undefined && v !== null && v !== "" && v !== "all") {
+                    params.set(k, String(v));
+                }
+            });
+        }
+        var res = await apiRequest(`/api/internships?${params.toString()}`, { skipAuthClear: true });
+        return res.data;
     }
 
     async function fetchInternshipById(id) {
-        var response = await fetch(`${API_BASE}/${encodeURIComponent(id)}`);
-        var payload = await response.json();
-        if (!response.ok || !payload.success) {
-            var error = new Error(payload.message || "Unable to load internship details.");
-            error.status = response.status;
-            throw error;
-        }
-        return payload.data;
+        var res = await apiRequest(`/api/internships/${encodeURIComponent(id)}`, { skipAuthClear: true });
+        return res.data;
     }
 
     function saveSelectedInternshipId(id) {
         try {
-            if (id) {
-                sessionStorage.setItem(SELECTED_INTERNSHIP_KEY, String(id));
-            }
-        } catch (e) {
-            // Ignore storage restrictions
+            if (id) sessionStorage.setItem(SELECTED_INTERNSHIP_KEY, String(id));
+        } catch {
+            // Ignore
         }
     }
 
@@ -517,24 +453,40 @@
         }
         try {
             return sessionStorage.getItem(SELECTED_INTERNSHIP_KEY);
-        } catch (e) {
+        } catch {
             return null;
         }
     }
 
+    function clearSelectedInternshipId() {
+        try {
+            sessionStorage.removeItem(SELECTED_INTERNSHIP_KEY);
+        } catch {
+            // Ignore
+        }
+    }
+
     global.InternSpaceData = {
+        API_ORIGIN: API_ORIGIN,
+        API_BASE: API_BASE,
         ALL_DOMAINS: ALL_DOMAINS,
         DURATION_PREFERENCE_OPTIONS: DURATION_PREFERENCE_OPTIONS,
         DOMAIN_CATALOG: DOMAIN_CATALOG,
         normalizeDomain: normalizeDomain,
         getDomainProfile: getDomainProfile,
         parseDurationDays: parseDurationDays,
-        extractWorkMode: extractWorkMode,
         formatStipend: formatStipend,
         formatDate: formatDate,
+        getToken: getToken,
+        getStoredUser: getStoredUser,
+        setSession: setSession,
+        clearSession: clearSession,
+        apiRequest: apiRequest,
+        downloadProtectedPdf: downloadProtectedPdf,
         fetchAllInternships: fetchAllInternships,
         fetchInternshipById: fetchInternshipById,
         saveSelectedInternshipId: saveSelectedInternshipId,
-        getSelectedInternshipId: getSelectedInternshipId
+        getSelectedInternshipId: getSelectedInternshipId,
+        clearSelectedInternshipId: clearSelectedInternshipId
     };
 })(window);

@@ -39,8 +39,8 @@
         document.documentElement.setAttribute("data-theme", resolved);
         try {
             localStorage.setItem(THEME_KEY, resolved);
-        } catch (e) {
-            // Ignore storage errors
+        } catch {
+            // Ignore
         }
 
         var toggleBtn = document.getElementById("themeToggle");
@@ -60,9 +60,7 @@
     function initThemeToggle() {
         applyTheme(getCurrentTheme());
         var toggleBtn = document.getElementById("themeToggle");
-        if (!toggleBtn) {
-            return;
-        }
+        if (!toggleBtn) return;
         toggleBtn.addEventListener("click", function () {
             applyTheme(getCurrentTheme() === "dark" ? "light" : "dark");
         });
@@ -71,9 +69,7 @@
     function initMobileNav() {
         var toggle = document.getElementById("mobileMenuToggle");
         var collapse = document.getElementById("navCollapse");
-        if (!toggle || !collapse) {
-            return;
-        }
+        if (!toggle || !collapse) return;
 
         function setMenuOpen(isOpen) {
             collapse.classList.toggle("is-open", isOpen);
@@ -82,7 +78,6 @@
         }
 
         setMenuOpen(false);
-
         toggle.addEventListener("click", function () {
             setMenuOpen(!collapse.classList.contains("is-open"));
         });
@@ -95,20 +90,40 @@
         });
     }
 
-    // Backend currently provides no auth API; guest actions stay visible and profile menu stays hidden
-    function initAuthNavbarState() {
-        var isAuthenticated = false;
+    function renderNavbarUser(user) {
         var guestActions = document.getElementById("guestAuthActions");
         var profileMenu = document.getElementById("profileMenu");
         var profileTrigger = document.getElementById("profileTrigger");
         var profileDropdown = document.getElementById("profileDropdown");
 
-        if (guestActions) {
-            guestActions.classList.toggle("hidden", isAuthenticated);
+        var isAuth = Boolean(user && global.InternSpaceData.getToken());
+
+        if (guestActions) guestActions.classList.toggle("hidden", isAuth);
+        if (profileMenu) profileMenu.classList.toggle("hidden", !isAuth);
+
+        if (isAuth && profileTrigger && profileDropdown) {
+            var firstName = (user.full_name || "Account").split(" ")[0];
+            profileTrigger.innerHTML = `<span>${escapeText(firstName)} ▾</span>`;
+
+            // Ensure Admin Panel link appears inside dropdown for admins only
+            var existingAdminLink = profileDropdown.querySelector('a[href="admin.html"]');
+            if (user.role === "admin" && !existingAdminLink) {
+                var adminLink = document.createElement("a");
+                adminLink.href = "admin.html";
+                adminLink.setAttribute("role", "menuitem");
+                adminLink.textContent = "Admin Panel";
+                profileDropdown.insertBefore(adminLink, profileDropdown.firstChild);
+            } else if (user.role !== "admin" && existingAdminLink) {
+                existingAdminLink.remove();
+            }
         }
-        if (profileMenu) {
-            profileMenu.classList.toggle("hidden", !isAuthenticated);
-        }
+    }
+
+    async function initAuthNavbarState() {
+        var Data = global.InternSpaceData;
+        var profileTrigger = document.getElementById("profileTrigger");
+        var profileDropdown = document.getElementById("profileDropdown");
+        var logoutBtn = document.getElementById("logoutBtn");
 
         if (profileTrigger && profileDropdown) {
             profileTrigger.addEventListener("click", function () {
@@ -116,21 +131,53 @@
                 profileTrigger.setAttribute("aria-expanded", String(!expanded));
                 profileDropdown.classList.toggle("hidden", expanded);
             });
+
+            document.addEventListener("click", function (event) {
+                if (!profileTrigger.contains(event.target) && !profileDropdown.contains(event.target)) {
+                    profileTrigger.setAttribute("aria-expanded", "false");
+                    profileDropdown.classList.add("hidden");
+                }
+            });
+        }
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener("click", async function () {
+                try {
+                    await Data.apiRequest("/api/auth/logout", { method: "POST" });
+                } catch {
+                    // Proceed clearing local session even if token already expired
+                }
+                Data.clearSession();
+                renderNavbarUser(null);
+                global.location.href = "signin.html";
+            });
+        }
+
+        var storedUser = Data.getStoredUser();
+        if (Data.getToken() && storedUser) {
+            renderNavbarUser(storedUser);
+            try {
+                var meRes = await Data.apiRequest("/api/auth/me");
+                Data.setSession(Data.getToken(), meRes.data);
+                renderNavbarUser(meRes.data);
+            } catch {
+                Data.clearSession();
+                renderNavbarUser(null);
+            }
+        } else {
+            renderNavbarUser(null);
         }
     }
 
     function initScrollReveal() {
         var elements = document.querySelectorAll("[data-reveal]");
-        if (!elements.length) {
-            return;
-        }
+        if (!elements.length) return;
         if (!("IntersectionObserver" in global)) {
             elements.forEach(function (el) {
                 el.classList.add("is-visible");
             });
             return;
         }
-
         var observer = new IntersectionObserver(
             function (entries) {
                 entries.forEach(function (entry) {
@@ -142,16 +189,13 @@
             },
             { threshold: 0.08 }
         );
-
         elements.forEach(function (el) {
             observer.observe(el);
         });
     }
 
     function animateCounter(el, target) {
-        if (!el || typeof target !== "number" || !Number.isFinite(target)) {
-            return;
-        }
+        if (!el || typeof target !== "number" || !Number.isFinite(target)) return;
         var reduceMotion =
             global.matchMedia &&
             global.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -159,26 +203,25 @@
             el.textContent = String(target);
             return;
         }
-
         var start = 0;
         var duration = 600;
         var startTime = performance.now();
-
         function step(now) {
             var progress = Math.min((now - startTime) / duration, 1);
-            var current = Math.round(start + (target - start) * progress);
-            el.textContent = String(current);
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            }
+            el.textContent = String(Math.round(start + (target - start) * progress));
+            if (progress < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
     }
 
     function navigateToApply(internshipId) {
-        global.InternSpaceData.saveSelectedInternshipId(internshipId);
-        // Case 1: Backend has no login state -> preserve selection and route through auth / apply flow
-        global.location.href = `apply.html?internshipId=${encodeURIComponent(internshipId)}`;
+        var Data = global.InternSpaceData;
+        Data.saveSelectedInternshipId(internshipId);
+        if (Data.getToken()) {
+            global.location.href = `apply.html?internshipId=${encodeURIComponent(internshipId)}`;
+        } else {
+            global.location.href = `signin.html?internshipId=${encodeURIComponent(internshipId)}`;
+        }
     }
 
     function createInternshipCard(item, options) {
@@ -194,11 +237,12 @@
         domainBadge.className = "domain-pill";
         domainBadge.textContent = item.domain || "Domain not provided";
 
-        var modeBadge = document.createElement("span");
-        modeBadge.className = "mode-pill";
-        modeBadge.textContent = dataApi.extractWorkMode(item.location);
+        var typeBadge = document.createElement("span");
+        typeBadge.className = "mode-pill";
+        var internType = item.internship_type || "Remote";
+        typeBadge.textContent = internType;
 
-        top.append(domainBadge, modeBadge);
+        top.append(domainBadge, typeBadge);
 
         var title = document.createElement("h3");
         title.textContent = item.title || "Untitled Internship";
@@ -221,14 +265,14 @@
         durationTag.className = "meta-tag";
         durationTag.innerHTML = ICONS.clock;
         var durText = document.createElement("span");
-        durText.textContent = item.duration || "Duration not provided";
+        durText.textContent = item.duration || `${item.duration_days || 30} Days`;
         durationTag.appendChild(durText);
 
         var locTag = document.createElement("span");
         locTag.className = "meta-tag";
         locTag.innerHTML = ICONS.pin;
         var locText = document.createElement("span");
-        locText.textContent = item.location || "Location not specified";
+        locText.textContent = item.location || internType;
         locTag.appendChild(locText);
 
         var stipendTag = document.createElement("span");
@@ -236,6 +280,13 @@
         stipendTag.textContent = `${dataApi.formatStipend(item.stipend)} / month`;
 
         metaRow.append(durationTag, locTag, stipendTag);
+
+        if (item.is_available === false) {
+            var unavailTag = document.createElement("span");
+            unavailTag.className = "status-badge status-rejected";
+            unavailTag.textContent = "Currently Unavailable";
+            metaRow.appendChild(unavailTag);
+        }
 
         var actions = document.createElement("div");
         actions.className = "internship-card-actions";
@@ -248,14 +299,19 @@
         var applyBtn = document.createElement("button");
         applyBtn.type = "button";
         applyBtn.className = "btn btn-primary btn-sm";
-        applyBtn.textContent = opts.applyLabel || "Apply Now";
-        applyBtn.addEventListener("click", function () {
-            if (typeof opts.onSelectApply === "function") {
-                opts.onSelectApply(item);
-            } else {
-                navigateToApply(item.id);
-            }
-        });
+        if (item.is_available === false) {
+            applyBtn.disabled = true;
+            applyBtn.textContent = "Closed";
+        } else {
+            applyBtn.textContent = opts.applyLabel || "Apply Now";
+            applyBtn.addEventListener("click", function () {
+                if (typeof opts.onSelectApply === "function") {
+                    opts.onSelectApply(item);
+                } else {
+                    navigateToApply(item.id);
+                }
+            });
+        }
 
         actions.append(infoLink, applyBtn);
         card.append(top, title, company, desc, metaRow, actions);
@@ -263,9 +319,7 @@
     }
 
     function renderLoadingSkeletons(container, count) {
-        if (!container) {
-            return;
-        }
+        if (!container) return;
         container.replaceChildren();
         for (var i = 0; i < (count || 3); i++) {
             var skel = document.createElement("div");
@@ -282,9 +336,7 @@
     }
 
     function renderStateBox(container, options) {
-        if (!container) {
-            return;
-        }
+        if (!container) return;
         container.replaceChildren();
         var box = document.createElement("div");
         box.className = "state-box";
@@ -310,12 +362,61 @@
     }
 
     function showBannerMessage(container, type, text) {
-        if (!container) {
-            return;
-        }
+        if (!container) return;
         container.className = `alert alert-${type}`;
         container.textContent = text;
         container.classList.remove("hidden");
+    }
+
+    function confirmDialog(title, message, confirmLabel) {
+        return new Promise(function (resolve) {
+            var backdrop = document.createElement("div");
+            backdrop.className = "modal-backdrop";
+            backdrop.setAttribute("role", "dialog");
+            backdrop.setAttribute("aria-modal", "true");
+
+            backdrop.innerHTML = `
+                <div class="modal-panel">
+                    <div class="modal-header">
+                        <h2 style="font-size: 1.15rem;">${escapeText(title)}</h2>
+                        <button type="button" class="modal-close" aria-label="Close">✕</button>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.92rem;">${escapeText(message)}</p>
+                    <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+                        <button type="button" class="btn btn-outline btn-sm" data-cancel>Cancel</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-confirm>${escapeText(confirmLabel || "Confirm")}</button>
+                    </div>
+                </div>
+            `;
+
+            function cleanup(result) {
+                backdrop.remove();
+                document.removeEventListener("keydown", onKey);
+                resolve(result);
+            }
+
+            function onKey(e) {
+                if (e.key === "Escape") cleanup(false);
+            }
+
+            backdrop.querySelector(".modal-close").addEventListener("click", function () { cleanup(false); });
+            backdrop.querySelector("[data-cancel]").addEventListener("click", function () { cleanup(false); });
+            backdrop.querySelector("[data-confirm]").addEventListener("click", function () { cleanup(true); });
+            backdrop.addEventListener("click", function (e) {
+                if (e.target === backdrop) cleanup(false);
+            });
+            document.addEventListener("keydown", onKey);
+            document.body.appendChild(backdrop);
+        });
+    }
+
+    function escapeText(str) {
+        return String(str == null ? "" : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
     }
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -329,9 +430,11 @@
         getIconSvg: getIconSvg,
         animateCounter: animateCounter,
         navigateToApply: navigateToApply,
+        renderNavbarUser: renderNavbarUser,
         createInternshipCard: createInternshipCard,
         renderLoadingSkeletons: renderLoadingSkeletons,
         renderStateBox: renderStateBox,
-        showBannerMessage: showBannerMessage
+        showBannerMessage: showBannerMessage,
+        confirmDialog: confirmDialog
     };
 })(window);

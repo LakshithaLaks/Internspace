@@ -1,5 +1,8 @@
 const path = require("path");
-const { Pool } = require("pg");
+const { Pool, types } = require("pg");
+
+// Keep PostgreSQL DATE (OID 1082) as exact YYYY-MM-DD strings without local timezone shift
+types.setTypeParser(1082, (val) => val);
 
 require("dotenv").config({
     path: path.join(__dirname, "../.env")
@@ -60,8 +63,9 @@ function getPool() {
             connectionString,
             ssl: resolveSslConfig(connectionString),
             max: 10,
-            idleTimeoutMillis: 30000,
-            connectionTimeoutMillis: 10000
+            idleTimeoutMillis: 10000,
+            connectionTimeoutMillis: 20000,
+            keepAlive: true
         });
 
         pool.on("error", (err) => {

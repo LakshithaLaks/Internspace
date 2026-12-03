@@ -1,369 +1,193 @@
-# InternSpace – Internship Search Platform & REST API
+# InternSpace – Secure Internship Management Platform (Task 4)
 
-## About the Project
+## Project Overview
 
-InternSpace is a full-stack internship discovery platform designed to help students explore technical internship opportunities in India.
+**InternSpace** is an end-to-end internship discovery and management platform built with a multi-page **HTML5/CSS3/JavaScript** frontend, a **Node.js + Express.js** REST API backend, and a **Supabase PostgreSQL** database.
 
-Students can search, filter, and explore internships based on their interests, preferred duration, technical domain, and stipend.
+It supports the complete internship lifecycle:
+**Internship Search & Filtering → Student Registration/Login → Validated Application → Automatic PDF Offer Letter → Five Domain-Based Sequential Tasks (Remote) / Office Attendance (Offline) → Administrator Review & Approval → Automatic PDF Completion Certificate.**
 
-The platform uses a responsive multi-page frontend built with HTML, CSS, and JavaScript, along with a Node.js and Express.js REST API backend connected to Supabase PostgreSQL.
-
-**Tagline:** InternSpace – Find Your Internship, Build Your Future!
+---
 
 ## Technologies Used
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Backend:** Node.js, Express.js
-- **Database:** Supabase PostgreSQL
-- **Database Driver:** pg (node-postgres)
-- **Environment Management:** dotenv
-- **API Testing:** Postman
-- **Automated Testing:** Node.js built-in test runner
+- **Frontend:** HTML5, CSS3 (CSS Variables, Light/Dark Mode), Vanilla JavaScript (deployed on **Vercel**)
+- **Backend:** Node.js, Express.js (deployed on **Render**)
+- **Database:** Supabase PostgreSQL (`pg` connection pool)
+- **Authentication & Security:** `bcryptjs`, `jsonwebtoken`, `helmet`, `express-rate-limit`, parameterized SQL queries
+- **PDF Generation:** `pdfkit` (free, local server-side PDF generation for Offer Letters & Certificates)
+- **Testing:** Node.js built-in test runner (`node --test`), Postman
+
+---
 
 ## Project Structure
 
 ```text
 InternSpace/
-│
 ├── frontend/
-│   ├── index.html
-│   ├── internships.html
-│   ├── internship-details.html
-│   ├── about.html
-│   ├── contact.html
-│   ├── apply.html
-│   ├── dashboard.html
-│   ├── profile.html
-│   ├── signin.html
-│   ├── signup.html
-│   │
-│   ├── css/
-│   │   └── style.css
-│   │
+│   ├── index.html                  # Homepage (Hero, featured live internships, 12 domains)
+│   ├── internships.html            # Explore Internships (search, filters, sorting)
+│   ├── internship-details.html     # Internship specifications & 5 domain tasks
+│   ├── apply.html                  # Protected application form & Offer Letter download
+│   ├── signup.html                 # Student registration (8 mandatory fields + preferences)
+│   ├── signin.html                 # Sign In & session preservation
+│   ├── dashboard.html              # Student dashboard (8 dynamic stats, tasks, PDFs)
+│   ├── profile.html                # Edit profile & independent duration preferences
+│   ├── admin.html                  # Role-protected Administrator Control Panel
+│   ├── about.html                  # About InternSpace
+│   ├── contact.html                # Contact inquiry form (persisted to PostgreSQL)
+│   ├── css/style.css               # Responsive Light/Dark theme system
 │   ├── js/
-│   │   ├── data-catalog.js
-│   │   ├── script.js
-│   │   ├── theme-init.js
-│   │   └── ui.js
-│   │
-│   └── assets/
-│       ├── favicon.svg
-│       ├── hero-illustration.svg
-│       └── internship-placeholder.svg
-│
+│   │   ├── theme-init.js           # Synchronous theme restoration
+│   │   ├── data-catalog.js         # API client, auth session, PDF downloader, domain catalog
+│   │   ├── ui.js                   # Navbar auth state, theme toggle, modals, reusable cards
+│   │   ├── script.js               # Page controllers
+│   │   └── admin.js                # Administrator panel controller
+│   └── assets/                     # SVG brand & hero illustrations
 ├── backend/
-│   ├── server.js
-│   │
-│   ├── routes/
-│   │   └── internships.js
-│   │
+│   ├── server.js                   # Express app (Helmet, CORS, rate limiters, routes)
+│   ├── database/
+│   │   ├── db.js                   # PostgreSQL pool, SSL config, DATE parser
+│   │   ├── schema.sql              # Complete Task 4 PostgreSQL schema + RLS
+│   │   ├── domainTasks.js          # 5 unique tasks per supported domain
+│   │   ├── migrate-task4.js        # Non-destructive Task 4 schema & task migration
+│   │   ├── setup-admin.js          # Secure CLI script to create initial admin
+│   │   ├── seed.sql                # Sample internship seed SQL
+│   │   └── internspace.db          # Preserved SQLite backup
 │   ├── middleware/
-│   │   ├── validateInternship.js
-│   │   └── errorHandler.js
-│   │
-│   └── database/
-│       ├── db.js
-│       ├── migrate.js
-│       ├── schema.sql
-│       ├── seed.sql
-│       └── sqlite-backup.json
-│
+│   │   ├── auth.js                 # JWT verification, token_version check, requireAdmin
+│   │   ├── rateLimiters.js         # Proxy-aware rate limits (general, auth, submissions)
+│   │   ├── validators.js           # Client/server validation helpers
+│   │   ├── validateInternship.js   # Internship & pagination validators
+│   │   └── errorHandler.js         # Safe JSON error handling
+│   ├── routes/
+│   │   ├── auth.js                 # Register, Login, Logout, Me, Profile
+│   │   ├── internships.js          # Search/Filter/CRUD & task listing
+│   │   ├── applications.js         # Applications, sequential tasks, PDF downloads
+│   │   ├── dashboard.js            # Dynamic student dashboard summary
+│   │   ├── admin.js                # Role-protected admin review, attendance, completion
+│   │   └── contact.js              # Contact form persistence
+│   └── services/
+│       └── pdfService.js           # PDFKit Offer Letter & Completion Certificate generator
 ├── tests/
-│   └── api.test.js
-│
-├── postman/
-│   └── InternSpace.postman_collection.json
-│
+│   ├── api.test.js                 # Full Task 4 E2E API, PDF & DB tests
+│   └── rate-limit.test.js          # HTTP 429 rate-limit verification
 ├── .env.example
 ├── .gitignore
 ├── package.json
-├── package-lock.json
 └── README.md
 ```
 
-## Installation Instructions
+---
 
-### Prerequisites
+## Installation Steps
 
-- Node.js (v18 or later recommended)
-- npm
-- Git
-- Supabase account
-- Postman (optional, for API testing)
+1. **Clone the repository and open the folder:**
+   ```bash
+   git clone https://github.com/LakshithaLaks/Internspace.git
+   cd Internspace
+   ```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-### 1. Clone the Repository
+---
 
-```bash
-git clone https://github.com/LakshithaLaks/Internspace.git
-```
+## Environment Variables Required
 
-### 2. Open the Project Folder
-
-```bash
-cd Internspace
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-## Supabase PostgreSQL Configuration
-
-### 1. Create a Supabase Project
-
-1. Sign in to [Supabase](https://supabase.com/).
-2. Create a new project or open your existing project.
-3. Open the database connection settings.
-4. Copy your PostgreSQL connection string.
-
-Example:
-
-```text
-postgresql://postgres.<project-ref>:<your-password>@aws-0-<region>.pooler.supabase.com:5432/postgres
-```
-
-Replace the placeholder password with your actual database password. URL-encode special characters if necessary.
-
-### 2. Configure Environment Variables
-
-Copy `.env.example` into a new `.env` file in the project root.
-
-On Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Configure the `.env` file:
+Create `backend/.env` (never commit `.env` to Git):
 
 ```env
 DATABASE_URL=your_supabase_postgresql_connection_string
 PORT=3000
+JWT_SECRET=your_random_secret_at_least_32_characters
+CLIENT_URL=https://your-vercel-frontend.vercel.app
+ALLOW_VERCEL_PREVIEWS=false
+ADMIN_EMAIL=admin@internspace.in
+ADMIN_PASSWORD=your_strong_admin_password
+ADMIN_NAME=InternSpace Administrator
 ```
-
-**Important:** Never upload your actual `.env` file or database credentials to GitHub. The `.gitignore` file excludes secret environment files.
-
-### 3. Create the Database Schema
-
-Open your Supabase dashboard.
-
-1. Navigate to SQL Editor.
-2. Open `backend/database/schema.sql` in VS Code.
-3. Copy its SQL contents.
-4. Paste them into the Supabase SQL Editor.
-5. Click Run.
-
-This creates the required PostgreSQL database table.
-
-### 4. Migrate Existing SQLite Data
-
-InternSpace includes a migration script for transferring existing SQLite internship records to Supabase PostgreSQL.
-
-Run:
-
-```bash
-npm run migrate
-```
-
-The migration script uses the existing SQLite database when available and can fall back to `sqlite-backup.json`.
-
-It creates the required table if necessary and transfers records while avoiding duplicates.
-
-Alternatively, after executing the schema, you can run the contents of `backend/database/seed.sql` in the Supabase SQL Editor.
-
-## Starting the Backend Server
-
-After configuring your environment variables and database schema, run:
-
-```bash
-npm start
-```
-
-Alternatively:
-
-```bash
-node backend/server.js
-```
-
-Once the server starts successfully, open:
-
-```text
-http://localhost:3000
-```
-
-API base URL:
-
-```text
-http://localhost:3000/api/internships
-```
-
-## REST API Endpoints
-
-The InternSpace backend provides the following internship management endpoints.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/internships` | Retrieve all internships |
-| GET | `/api/internships/:id` | Retrieve an internship by ID |
-| POST | `/api/internships` | Create a new internship |
-| PUT | `/api/internships/:id` | Update an internship |
-| DELETE | `/api/internships/:id` | Delete an internship |
-
-### Example: GET All Internships
-
-**Request**
-
-```http
-GET /api/internships?page=1&limit=10
-```
-
-**Response**
-
-```json
-{
-  "success": true,
-  "message": "Internships retrieved successfully",
-  "data": {
-    "internships": [],
-    "totalRecords": 0,
-    "currentPage": 1,
-    "limit": 10,
-    "totalPages": 0
-  }
-}
-```
-
-### Example: POST Create Internship
-
-**Request**
-
-```http
-POST /api/internships
-Content-Type: application/json
-```
-
-**Request Body**
-
-```json
-{
-  "company": "TechSpark India",
-  "title": "Full Stack Developer Intern",
-  "domain": "Backend",
-  "duration": "3 Months",
-  "stipend": 12000,
-  "location": "Remote",
-  "description": "Work on Node.js and Express REST APIs."
-}
-```
-
-## Database Information
-
-InternSpace uses Supabase PostgreSQL through the `pg` connection pool.
-
-The `internships` table contains:
-
-| Column | Data Type | Description |
-|---|---|---|
-| id | INTEGER | Unique internship ID |
-| company | TEXT | Company name |
-| title | TEXT | Internship title |
-| domain | TEXT | Technical domain |
-| duration | TEXT | Internship duration |
-| stipend | DOUBLE PRECISION | Monthly stipend in INR |
-| location | TEXT | Internship location or work mode |
-| description | TEXT | Internship description |
-| created_at | TIMESTAMPTZ | Record creation timestamp |
-| updated_at | TIMESTAMPTZ | Last update timestamp |
-
-Database queries use PostgreSQL parameterized statements to help prevent SQL injection.
-
-## Pagination
-
-The GET internships endpoint supports pagination.
-
-Available query parameters:
-
-- `page`: Page number (default: 1).
-- `limit`: Number of records per page (default: 10, maximum: 100).
-
-Example:
-
-```http
-GET /api/internships?page=2&limit=5
-```
-
-## Error Handling and Validation
-
-The API uses centralized error handling and input validation.
-
-Validation includes:
-
-- Required company name.
-- Required internship title.
-- Required technical domain.
-- Required internship duration.
-- Valid non-negative stipend.
-- Valid positive internship ID.
-- Valid pagination parameters.
-
-Common HTTP status codes:
-
-| Status | Meaning |
-|---|---|
-| 200 | Successful request |
-| 201 | Resource created |
-| 400 | Invalid request |
-| 404 | Resource not found |
-| 500 | Internal server error |
-
-## API Testing
-
-### Option 1: Postman
-
-1. Start the backend server.
-2. Open Postman.
-3. Select Import.
-4. Choose `postman/InternSpace.postman_collection.json`.
-5. Run the available API requests.
-
-### Option 2: Automated Tests
-
-Run:
-
-```bash
-npm test
-```
-
-The automated test suite checks API functionality, validation, database connectivity, and persistence.
-
-Database-dependent tests require a valid Supabase connection and the configured database schema.
-
-## Available npm Commands
-
-| Command | Purpose |
-|---|---|
-| `npm install` | Install project dependencies |
-| `npm start` | Start the backend server |
-| `npm run migrate` | Migrate SQLite data to PostgreSQL |
-| `npm test` | Run automated tests |
-
-## Security
-
-- Database credentials are stored in `.env`.
-- Secret environment files are excluded using `.gitignore`.
-- `.env.example` contains placeholder configuration values.
-- PostgreSQL parameterized queries are used for database operations.
-- API input validation and centralized error handling are implemented.
-
-## Future Improvements
-
-- Additional internship discovery features.
-- Improved student dashboard.
-- Enhanced application management.
-- Additional search and filtering options.
 
 ---
 
-**InternSpace – Find Your Internship, Build Your Future!**
+## Database Setup & Migrations
+
+1. **Run the non-destructive Task 4 migration:**
+   ```bash
+   npm run migrate:task4
+   ```
+   This applies `backend/database/schema.sql`, extends `internships` safely without deleting existing records, enables Row Level Security (RLS) on sensitive tables, and provisions **5 domain-based tasks** for every internship.
+2. **Create the initial administrator account securely:**
+   Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env` (or your shell) and run:
+   ```bash
+   npm run setup-admin
+   ```
+
+---
+
+## API Endpoints
+
+| Group | Method & Path | Access | Description |
+| :--- | :--- | :--- | :--- |
+| Health | `GET /api/health` | Public | API health check |
+| Auth | `POST /api/auth/register` | Public (Rate-limited) | Register student account (`bcrypt` + JWT) |
+| Auth | `POST /api/auth/login` | Public (Rate-limited) | Login and receive signed JWT |
+| Auth | `POST /api/auth/logout` | Authenticated | Increment `token_version` to revoke JWT |
+| Auth | `GET /api/auth/me` | Authenticated | Get current user profile |
+| Auth | `PUT /api/auth/profile` | Authenticated | Update student profile & preferences |
+| Internships | `GET /api/internships` | Public | Search, filter, sort, and paginate internships |
+| Internships | `GET /api/internships/:id` | Public | Get internship details + 5 domain tasks |
+| Internships | `POST / PUT / DELETE /api/internships` | Admin Only | Create/update/remove internship listings |
+| Applications | `POST /api/applications` | Student (Rate-limited) | Submit application & generate Offer Letter |
+| Applications | `GET /api/applications/my` | Authenticated | List user's applications |
+| Applications | `GET /api/applications/:id` | Owner / Admin | Get full application, tasks, attendance, docs |
+| Applications | `DELETE /api/applications/:id` | Owner / Admin | Soft-withdraw eligible active application |
+| Tasks | `POST /api/applications/:id/tasks/:taskNumber/submit` | Owner (Rate-limited) | Submit GitHub and/or deployed URL for unlocked task |
+| PDFs | `GET /api/applications/:id/offer-letter/pdf` | Owner / Admin | Download Offer Letter PDF |
+| PDFs | `GET /api/applications/:id/certificate/pdf` | Owner / Admin | Download Completion Certificate PDF (only when earned) |
+| Dashboard | `GET /api/dashboard/summary` | Authenticated | Real-time stats, profile, tasks, and documents |
+| Admin | `GET /api/admin/overview`, `/users`, `/applications`, `/submissions`, `/offer-letters`, `/certificates` | Admin Only | Platform oversight & review queues |
+| Admin | `PUT /api/admin/internships/:id/config` | Admin Only | Configure Remote/Offline, dates, availability, office info |
+| Admin | `POST /api/admin/submissions/:submissionId/review` | Admin Only | Approve/Reject task, unlock next task, auto-issue certificate |
+| Admin | `POST /api/admin/applications/:id/attendance` | Admin Only | Mark Offline attendance |
+| Admin | `POST /api/admin/applications/:id/complete-offline` | Admin Only | Confirm Offline completion & auto-issue certificate |
+| Contact | `POST /api/contact` | Public (Rate-limited) | Save contact inquiry to PostgreSQL |
+
+---
+
+## Authentication & Security Implementation
+
+- **Password Hashing:** `bcryptjs` with 12 salt rounds; plain-text passwords are never stored or logged.
+- **JWT Sessions & Logout:** Signed JWTs (`jsonwebtoken`) carry `sub`, `role`, and `tv` (`token_version`). Calling `POST /api/auth/logout` increments `token_version` in PostgreSQL, immediately invalidating old tokens.
+- **Security Headers & Proxy:** `helmet` configured with CSP, `X-Content-Type-Options`, and `app.set("trust proxy", 1)` for Render.
+- **Rate Limiting:** `express-rate-limit` protects `/api`, `/api/auth/login`, `/api/auth/register`, `/api/applications`, and `/api/contact` (returning HTTP `429`).
+- **CORS:** Restricted to configured local origins and `CLIENT_URL` (your Vercel frontend URL).
+- **Database Security:** Strictly parameterized PostgreSQL queries (`$1, $2, ...`) and RLS enabled on sensitive Supabase tables.
+
+---
+
+## Local Execution & Testing Instructions
+
+1. **Start the server locally:**
+   ```bash
+   npm start
+   ```
+   Open `http://localhost:3000/index.html`.
+2. **Run automated backend, security, PDF, and workflow tests:**
+   ```bash
+   npm test
+   ```
+
+---
+
+## Deployment Instructions (Vercel + Render + Supabase)
+
+1. **Supabase:** Run `npm run migrate:task4` and `npm run setup-admin` against your Supabase `DATABASE_URL`.
+2. **Render (Backend):**
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Environment Variables: `NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL=https://<your-app>.vercel.app`.
+3. **Vercel (Frontend):**
+   - Set Root Directory to `frontend`.
+   - Ensure `frontend/js/data-catalog.js` points production requests to your Render backend URL (`https://internspace-pf2l.onrender.com`).

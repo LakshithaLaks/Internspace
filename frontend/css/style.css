@@ -1460,3 +1460,22 @@ textarea.form-control {
         transform: none;
     }
 }
+
+
+/* Task Stepper & Admin Panel */
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.task-step-card {
+    background: var(--bg-surface);
+    border-left: 4px solid var(--accent-primary);
+}
+
+.task-step-card.task-locked {
+    opacity: 0.72;
+    border-left-color: var(--border-strong);
+}
