@@ -1,193 +1,156 @@
-# InternSpace – Secure Internship Management Platform (Task 4)
+# InternSpace – Production-Ready Full-Stack Internship Portal
 
 ## Project Overview
 
-**InternSpace** is an end-to-end internship discovery and management platform built with a multi-page **HTML5/CSS3/JavaScript** frontend, a **Node.js + Express.js** REST API backend, and a **Supabase PostgreSQL** database.
+InternSpace is a full-stack internship management platform designed to help students discover internship opportunities, submit applications, track their progress, and access internship-related documents and tasks.
 
-It supports the complete internship lifecycle:
-**Internship Search & Filtering → Student Registration/Login → Validated Application → Automatic PDF Offer Letter → Five Domain-Based Sequential Tasks (Remote) / Office Attendance (Offline) → Administrator Review & Approval → Automatic PDF Completion Certificate.**
-
----
+The platform provides a structured experience for students and administrators through a responsive frontend, RESTful backend APIs, and a PostgreSQL database.
 
 ## Technologies Used
 
-- **Frontend:** HTML5, CSS3 (CSS Variables, Light/Dark Mode), Vanilla JavaScript (deployed on **Vercel**)
-- **Backend:** Node.js, Express.js (deployed on **Render**)
-- **Database:** Supabase PostgreSQL (`pg` connection pool)
-- **Authentication & Security:** `bcryptjs`, `jsonwebtoken`, `helmet`, `express-rate-limit`, parameterized SQL queries
-- **PDF Generation:** `pdfkit` (free, local server-side PDF generation for Offer Letters & Certificates)
-- **Testing:** Node.js built-in test runner (`node --test`), Postman
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** Node.js, Express.js
+- **Database:** Supabase PostgreSQL
+- **Authentication:** JWT
+- **Deployment:** Vercel and Render
+- **Version Control:** Git and GitHub
 
----
+## 1. User Journey and Mobile Experience
 
-## Project Structure
+The complete student and administrator workflows were reviewed and polished to provide a consistent user experience.
 
-```text
-InternSpace/
-├── frontend/
-│   ├── index.html                  # Homepage (Hero, featured live internships, 12 domains)
-│   ├── internships.html            # Explore Internships (search, filters, sorting)
-│   ├── internship-details.html     # Internship specifications & 5 domain tasks
-│   ├── apply.html                  # Protected application form & Offer Letter download
-│   ├── signup.html                 # Student registration (8 mandatory fields + preferences)
-│   ├── signin.html                 # Sign In & session preservation
-│   ├── dashboard.html              # Student dashboard (8 dynamic stats, tasks, PDFs)
-│   ├── profile.html                # Edit profile & independent duration preferences
-│   ├── admin.html                  # Role-protected Administrator Control Panel
-│   ├── about.html                  # About InternSpace
-│   ├── contact.html                # Contact inquiry form (persisted to PostgreSQL)
-│   ├── css/style.css               # Responsive Light/Dark theme system
-│   ├── js/
-│   │   ├── theme-init.js           # Synchronous theme restoration
-│   │   ├── data-catalog.js         # API client, auth session, PDF downloader, domain catalog
-│   │   ├── ui.js                   # Navbar auth state, theme toggle, modals, reusable cards
-│   │   ├── script.js               # Page controllers
-│   │   └── admin.js                # Administrator panel controller
-│   └── assets/                     # SVG brand & hero illustrations
-├── backend/
-│   ├── server.js                   # Express app (Helmet, CORS, rate limiters, routes)
-│   ├── database/
-│   │   ├── db.js                   # PostgreSQL pool, SSL config, DATE parser
-│   │   ├── schema.sql              # Complete Task 4 PostgreSQL schema + RLS
-│   │   ├── domainTasks.js          # 5 unique tasks per supported domain
-│   │   ├── migrate-task4.js        # Non-destructive Task 4 schema & task migration
-│   │   ├── setup-admin.js          # Secure CLI script to create initial admin
-│   │   ├── seed.sql                # Sample internship seed SQL
-│   │   └── internspace.db          # Preserved SQLite backup
-│   ├── middleware/
-│   │   ├── auth.js                 # JWT verification, token_version check, requireAdmin
-│   │   ├── rateLimiters.js         # Proxy-aware rate limits (general, auth, submissions)
-│   │   ├── validators.js           # Client/server validation helpers
-│   │   ├── validateInternship.js   # Internship & pagination validators
-│   │   └── errorHandler.js         # Safe JSON error handling
-│   ├── routes/
-│   │   ├── auth.js                 # Register, Login, Logout, Me, Profile
-│   │   ├── internships.js          # Search/Filter/CRUD & task listing
-│   │   ├── applications.js         # Applications, sequential tasks, PDF downloads
-│   │   ├── dashboard.js            # Dynamic student dashboard summary
-│   │   ├── admin.js                # Role-protected admin review, attendance, completion
-│   │   └── contact.js              # Contact form persistence
-│   └── services/
-│       └── pdfService.js           # PDFKit Offer Letter & Completion Certificate generator
-├── tests/
-│   ├── api.test.js                 # Full Task 4 E2E API, PDF & DB tests
-│   └── rate-limit.test.js          # HTTP 429 rate-limit verification
-├── .env.example
-├── .gitignore
-├── package.json
-└── README.md
-```
+### Student Experience
+- Implemented student registration and login.
+- Developed a personalized student dashboard.
+- Added internship browsing and domain-based filtering.
+- Implemented internship details and application workflows.
+- Enabled students to track their application status.
+- Integrated access to offer letters and assigned internship tasks.
 
----
+### Admin Experience
+- Developed an administrative dashboard.
+- Integrated internship and application management workflows.
+- Organized administrative operations for easier management.
 
-## Installation Steps
+### Responsive Design
+- Improved layouts for desktop, tablet and mobile screens.
+- Reviewed navigation, buttons, forms and page layouts.
+- Improved readability and usability across different screen sizes.
 
-1. **Clone the repository and open the folder:**
-   ```bash
-   git clone https://github.com/LakshithaLaks/Internspace.git
-   cd Internspace
-   ```
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+## 2. Backend Logging, Health Checks and Documentation
 
----
+### Backend Logging
+Implemented and reviewed backend logging to help monitor application activities and identify errors.
 
-## Environment Variables Required
+Important events include:
+- API request and response errors.
+- Authentication failures.
+- Application-related operations.
+- Database and server errors.
 
-Create `backend/.env` (never commit `.env` to Git):
+Sensitive information such as passwords and authentication tokens should not be included in logs.
 
-```env
-DATABASE_URL=your_supabase_postgresql_connection_string
-PORT=3000
-JWT_SECRET=your_random_secret_at_least_32_characters
-CLIENT_URL=https://your-vercel-frontend.vercel.app
-ALLOW_VERCEL_PREVIEWS=false
-ADMIN_EMAIL=admin@internspace.in
-ADMIN_PASSWORD=your_strong_admin_password
-ADMIN_NAME=InternSpace Administrator
-```
+### Health Checks
+Implemented and reviewed backend health monitoring to verify application availability and database connectivity.
 
----
+The health endpoint helps identify whether the backend service and its database connection are functioning correctly.
 
-## Database Setup & Migrations
+### Project Documentation
+Prepared project documentation describing:
+- Project purpose and features.
+- Technology stack and architecture.
+- Major application modules.
+- API functionality.
+- Project structure.
+- Deployment architecture.
+- Testing and quality assurance.
 
-1. **Run the non-destructive Task 4 migration:**
-   ```bash
-   npm run migrate:task4
-   ```
-   This applies `backend/database/schema.sql`, extends `internships` safely without deleting existing records, enables Row Level Security (RLS) on sensitive tables, and provisions **5 domain-based tasks** for every internship.
-2. **Create the initial administrator account securely:**
-   Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env` (or your shell) and run:
-   ```bash
-   npm run setup-admin
-   ```
+## 3. Quality Assurance and Testing
 
----
+The application was reviewed across four important quality areas.
 
-## API Endpoints
+### Accessibility Testing
+Reviewed:
+- Form labels and input accessibility.
+- Keyboard navigation.
+- Image alternative text.
+- Text readability and colour contrast.
+- Consistency of user interface elements.
 
-| Group | Method & Path | Access | Description |
-| :--- | :--- | :--- | :--- |
-| Health | `GET /api/health` | Public | API health check |
-| Auth | `POST /api/auth/register` | Public (Rate-limited) | Register student account (`bcrypt` + JWT) |
-| Auth | `POST /api/auth/login` | Public (Rate-limited) | Login and receive signed JWT |
-| Auth | `POST /api/auth/logout` | Authenticated | Increment `token_version` to revoke JWT |
-| Auth | `GET /api/auth/me` | Authenticated | Get current user profile |
-| Auth | `PUT /api/auth/profile` | Authenticated | Update student profile & preferences |
-| Internships | `GET /api/internships` | Public | Search, filter, sort, and paginate internships |
-| Internships | `GET /api/internships/:id` | Public | Get internship details + 5 domain tasks |
-| Internships | `POST / PUT / DELETE /api/internships` | Admin Only | Create/update/remove internship listings |
-| Applications | `POST /api/applications` | Student (Rate-limited) | Submit application & generate Offer Letter |
-| Applications | `GET /api/applications/my` | Authenticated | List user's applications |
-| Applications | `GET /api/applications/:id` | Owner / Admin | Get full application, tasks, attendance, docs |
-| Applications | `DELETE /api/applications/:id` | Owner / Admin | Soft-withdraw eligible active application |
-| Tasks | `POST /api/applications/:id/tasks/:taskNumber/submit` | Owner (Rate-limited) | Submit GitHub and/or deployed URL for unlocked task |
-| PDFs | `GET /api/applications/:id/offer-letter/pdf` | Owner / Admin | Download Offer Letter PDF |
-| PDFs | `GET /api/applications/:id/certificate/pdf` | Owner / Admin | Download Completion Certificate PDF (only when earned) |
-| Dashboard | `GET /api/dashboard/summary` | Authenticated | Real-time stats, profile, tasks, and documents |
-| Admin | `GET /api/admin/overview`, `/users`, `/applications`, `/submissions`, `/offer-letters`, `/certificates` | Admin Only | Platform oversight & review queues |
-| Admin | `PUT /api/admin/internships/:id/config` | Admin Only | Configure Remote/Offline, dates, availability, office info |
-| Admin | `POST /api/admin/submissions/:submissionId/review` | Admin Only | Approve/Reject task, unlock next task, auto-issue certificate |
-| Admin | `POST /api/admin/applications/:id/attendance` | Admin Only | Mark Offline attendance |
-| Admin | `POST /api/admin/applications/:id/complete-offline` | Admin Only | Confirm Offline completion & auto-issue certificate |
-| Contact | `POST /api/contact` | Public (Rate-limited) | Save contact inquiry to PostgreSQL |
+### Performance Testing
+Reviewed:
+- Page loading performance.
+- Image optimization.
+- Frontend resource usage.
+- Overall website responsiveness.
 
----
+### Security Testing
+Reviewed:
+- Authentication and authorization.
+- Protected API routes.
+- Input validation.
+- Error handling.
+- Secure handling of application credentials.
+- Protection of sensitive user information.
 
-## Authentication & Security Implementation
+### Regression Testing
+Reviewed existing functionality to ensure that improvements did not break previously implemented features.
 
-- **Password Hashing:** `bcryptjs` with 12 salt rounds; plain-text passwords are never stored or logged.
-- **JWT Sessions & Logout:** Signed JWTs (`jsonwebtoken`) carry `sub`, `role`, and `tv` (`token_version`). Calling `POST /api/auth/logout` increments `token_version` in PostgreSQL, immediately invalidating old tokens.
-- **Security Headers & Proxy:** `helmet` configured with CSP, `X-Content-Type-Options`, and `app.set("trust proxy", 1)` for Render.
-- **Rate Limiting:** `express-rate-limit` protects `/api`, `/api/auth/login`, `/api/auth/register`, `/api/applications`, and `/api/contact` (returning HTTP `429`).
-- **CORS:** Restricted to configured local origins and `CLIENT_URL` (your Vercel frontend URL).
-- **Database Security:** Strictly parameterized PostgreSQL queries (`$1, $2, ...`) and RLS enabled on sensitive Supabase tables.
+Important workflows checked:
+- Student registration and login.
+- Dashboard functionality.
+- Internship browsing and filtering.
+- Application submission.
+- Offer letter access.
+- Internship task workflows.
+- Administrative operations.
 
----
+## 4. Deployment Architecture
 
-## Local Execution & Testing Instructions
+The application uses separate cloud services for frontend, backend and database management.
 
-1. **Start the server locally:**
-   ```bash
-   npm start
-   ```
-   Open `http://localhost:3000/index.html`.
-2. **Run automated backend, security, PDF, and workflow tests:**
-   ```bash
-   npm test
-   ```
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Supabase PostgreSQL |
+| Source Code | GitHub |
 
----
+This separation makes the application easier to maintain, update and deploy.
 
-## Deployment Instructions (Vercel + Render + Supabase)
+## 5. Engineering Decisions
 
-1. **Supabase:** Run `npm run migrate:task4` and `npm run setup-admin` against your Supabase `DATABASE_URL`.
-2. **Render (Backend):**
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Environment Variables: `NODE_ENV=production`, `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL=https://<your-app>.vercel.app`.
-3. **Vercel (Frontend):**
-   - Set Root Directory to `frontend`.
-   - Ensure `frontend/js/data-catalog.js` points production requests to your Render backend URL (`https://internspace-pf2l.onrender.com`).
+The following engineering decisions were used while developing and improving InternSpace:
+
+1. **Separation of frontend and backend:** Kept the user interface and server-side operations separate for better maintainability.
+2. **RESTful API architecture:** Organized backend functionality into structured API endpoints.
+3. **Relational database:** Used PostgreSQL to manage student, internship and application data.
+4. **Authentication and authorization:** Used protected routes to control access to student and administrative features.
+5. **Responsive interface:** Focused on usability across desktop, tablet and mobile devices.
+6. **Cloud deployment:** Used Vercel and Render to deploy the frontend and backend independently.
+7. **Quality assurance:** Reviewed functionality, accessibility, performance and security to improve application reliability.
+
+## 6. Project Deliverables
+
+- Live full-stack internship portal.
+- GitHub source code repository.
+- Responsive student and admin interfaces.
+- Backend REST APIs.
+- Supabase database integration.
+- Project documentation.
+- Testing and quality assurance evidence.
+- Project walkthrough video.
+
+## Project Links
+
+- **Live Application:** https://internspace-frontend.vercel.app/
+- **GitHub Repository:**https://github.com/LakshithaLaks/Internspace.git
+- **Backend:** https://internspace-pf2l.onrender.com
+
+## Conclusion
+
+InternSpace brings together internship discovery, application management and administrative workflows in one full-stack platform.
+
+The Production-Ready Capstone focuses on improving the complete user experience, backend reliability, documentation, security and software quality. The project demonstrates the practical application of full-stack development and deployment concepts.
+
+**InternSpace – Explore Internships. Apply. Grow.**
